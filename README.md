@@ -5,67 +5,98 @@
  https://opensource.org/licenses/MIT
 -->
 
+# iQ-Meta
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/images/iq-meta-badge-white.svg">
+    <img src="doc/images/iq-meta-badge.svg" alt="iQ META" width="180">
+  </picture>
+</p>
+
+<h2 align="center"><em>Configure, Build, Flash, Boot.</em></h2>
+
+<h3 align="center">It helps developers bring up Innodisk Qualcomm Dragonwing platforms faster, with a ready-to-build Yocto BSP layer, kas build configurations and flashing guides for QCS9075 and QCS8275 modules and EVKs.</h3>
+
+- [iQ-Meta](#iq-meta)
 - [Overview](#overview)
+- [Quick start](#quick-start)
 - [Latest release](#latest-release)
-- [Requirement](#requirement)
+- [Requirements](#requirements)
 - [Build Image](#build-image)
 - [Flash Image](#flash-image)
+  - [CDT file for exmp-q801 / exmp-q802](#cdt-file-for-exmp-q801--exmp-q802)
 - [Development](#development)
 - [FAQ](#faq)
 - [Reference](#reference)
 
 # Overview
-This repository provide the bsp for following platfroms which base on [Qualcomm yocto](https://github.com/quic-yocto/qcom-manifest) :
+This repository provides the BSP for the following platforms, which are based on [Qualcomm yocto](https://github.com/quic-yocto/qcom-manifest) :
 
 | Machine | Platform Description | Current Position |
 |---------|----------------------|------------------|
 | `exmp-q911` | QCS9075 COM-HPC Mini module | Main DVT platform baseline |
 | `iq-9075-evk` | RB8 / QCS9075 EVK | Reference evaluation baseline |
-| `exmp-q801` | QCS8275 COM-HPC Mini module | Main EVT platform baseline |
+| `exmp-q801` | QCS8275 COM-HPC Mini module, 4 PMICs | Main EVT platform baseline |
+| `exmp-q802` | QCS8275 COM-HPC Mini module, 2 PMICs (lite SKU of `exmp-q801`) | EVT platform variant |
 | `iq-8275-evk` | RB4 / QCS8275 EVK | Reference evaluation baseline |
 
-# Latest release 
+# Quick start
+```bash
+# 1. Put this layer next to your workspace (see Build Image for other ways to obtain it)
+git clone <this-repository> meta-innodisk-iq
+# 2. Build the image for a machine (here: exmp-q911)
+kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-sota.yml
+# 3. Flash the result, see "Flash Image"
+```
+
+# Latest release
 | [Version](doc/VERSION.md) | Date | Status | Description |
-|---------|--------------|-----------|-------------|
-| v2.5.1  | 2026-10-29   | Released  | exmp-q801 2.5G ethernet, DSI to DP, usb host/adb mode, camera stability, Ubuntu 24.04 image, per-machine SBOM. |
+|---------|------|:------:|-------------|
+| [v2.6.0](../../releases/tag/2.6.0) | TBD | 🚧 | Upgrade to QLI2.1. |
+| [v2.5.1](../../releases/tag/2.5.1) | 2026-10-29 | ✅ | Fix inno-daemon ethernet up missing issue, ubuntu image build refinement. |
+
+✅ Released · 🚧 Developing
+
+> Test reports of each release and machine are listed in [Test Reports](doc/VERSION.md#test-reports).
 
 <details>
-<summary>Release history</summary>
+<summary>Earlier releases</summary>
 
 | [Version](doc/VERSION.md) | Date | Status | Description |
-|---------|--------------|-----------|-------------|
-| v2.5.1  | 2026-10-29   | Released  | exmp-q801 2.5G ethernet, DSI to DP, usb host/adb mode, camera stability, Ubuntu 24.04 image, per-machine SBOM. |
-| v2.5.0  | 2026-09-23   | Released  | Upgrade to QLI2.0, new exmp-q801 (QCS8275) EVT platform baseline. |
-| v2.3.5  | 2026-08-21   | Released  | Qcom fw for IQ9 with PMIC PWR hard-reset, capsule OTA flow, exmp eth0/eth1 naming fix. |
-| v2.3.4  | 2026-07-31   | Released  | Feat kas, refine meta-layer, fix I/O issues, support sbom. |
-| v2.3.3  | 2026-06-04   | Released  | Fix audio and rs232/422/485 function, support language zh. |
-| v2.3.2  | 2026-05-18   | Released  | Fix wayland issue with multiple screen. |
-| v2.3.1  | 2026-04-23   | Released  | Github action to InnoIPA. |
-| v2.3.0  | 2026-04-08   | Released  | Upgrade to QLI1.8-1.1. |
-| v2.1.0  | 2026-03-12   | Released  | exmp-q911 DVT & some issue fixed. |
-| v1.1.0  | 2026-01-13   | Released  | New machine exma-q911 EVT & enable excc-q911 audio function. |
-| v0.1.0  | 2025-11-14   | Released  | Upgrade to QLI1.6-1.2.1. |
-| v0.0.3  | 2025-11-13   | Released  | Enable mipi, pmic thermal, lan phy led, ina260 hwmon, ethernet1. Add tpm utility, libraries for i-cap. |
-| v0.0.2  | 2025-09-08   | Released  | Enable ethernet0. |
-| v0.0.1  | 2025-09-03   | Released  | Initial release based on exec-q911 EVT. |
+|---------|------|:------:|-------------|
+| [v2.5.0](../../releases/tag/2.5.0) | 2026-09-23 | ✅ | Upgrade to QLI2.0, new exmp-q801 (QCS8275) EVT platform baseline. |
+| [v2.3.5](../../releases/tag/2.3.5) | 2026-08-21 | ✅ | Qcom fw for IQ9 with PMIC PWR hard-reset, capsule OTA flow, exmp eth0/eth1 naming fix. |
+| [v2.3.4](../../releases/tag/2.3.4) | 2026-07-31 | ✅ | Feat kas, refine meta-layer, fix I/O issues, support sbom. |
+| [v2.3.3](../../releases/tag/2.3.3) | 2026-06-04 | ✅ | Fix audio and rs232/422/485 function, support language zh. |
+| [v2.3.2](../../releases/tag/2.3.2) | 2026-05-18 | ✅ | Fix wayland issue with multiple screen. |
+| [v2.3.1](../../releases/tag/2.3.1) | 2026-04-23 | ✅ | Github action to InnoIPA. |
+| [v2.3.0](../../releases/tag/2.3.0) | 2026-04-08 | ✅ | Upgrade to QLI1.8-1.1. |
+| [v2.1.0](../../releases/tag/2.1.0) | 2026-03-12 | ✅ | exmp-q911 DVT & some issue fixed. |
+| [v1.1.0](../../releases/tag/1.1.0) | 2026-01-13 | ✅ | New machine exma-q911 EVT & enable excc-q911 audio function. |
+| [v0.1.0](../../releases/tag/0.1.0) | 2025-11-14 | ✅ | Upgrade to QLI1.6-1.2.1. |
+| [v0.0.3](../../releases/tag/0.0.3) | 2025-11-13 | ✅ | Enable mipi, pmic thermal, lan phy led, ina260 hwmon, ethernet1. Add tpm utility, libraries for i-cap. |
+| [v0.0.2](../../releases/tag/0.0.2) | 2025-09-08 | ✅ | Enable ethernet0. |
+| [v0.0.1](../../releases/tag/0.0.1) | 2025-09-03 | ✅ | Initial release based on exec-q911 EVT. |
 </details>
 
-# Requirement
+# Requirements
 - Build machine:
-  - CPU over intel 10th
-  - RAM over 32GB
-  - Ubuntu over 24.04
-- Utilities in need:
+  - CPU: Intel 10th gen or newer
+  - RAM: 32GB or more
+  - Disk: 300GB or more free space
+  - OS: Ubuntu 24.04 or newer
+- Required utilities:
   - kas 5.1
+  - Docker or Podman (used by `kas-container`)
 
 # Build Image
 1. Extract or download repository into directory which named `meta-innodisk-iq`.
-    > [!NOTE]NOTICE
+    > [!NOTE]
     > This step expects the customer contact innodisk to obtain a snapshot of the meta layer. [meta-iQ__manifest](https://github.com/InnoIPA/meta-iQ__manifest.git) is for viewing only.
-    - If you received a zip file, unzip it and move the extracted folder into `layers`, renaming it to `meta-innodisk-iq` if needed.
+    - If you received a zip file, unzip and renaming it to `meta-innodisk-iq`.
         ```bash
         unzip meta-innodisk-iq.zip
-        mv meta-innodisk-iq layers/meta-innodisk-iq
         ```
     - Or, if you have repository access, clone it and optionally check out a specific tag.
         ```bash
@@ -73,13 +104,25 @@ This repository provide the bsp for following platfroms which base on [Qualcomm 
         git -C meta-innodisk-iq checkout <tag>   # optional
         ```
 2. Build image by using kas, for example target machine is `exmp-q911`.
-    > [!NOTE]NOTICE
-    [kas](https://github.com/siemens/kas) encapsulates the BitBake build process within a container, minimizing host environment differences and simplifying Yocto project management.
+    > [!NOTE]
+    > [kas](https://github.com/siemens/kas) encapsulates the BitBake build process within a container, minimizing host environment differences and simplifying Yocto project management.
 
-    Swap `kas/exmp-q911.yml` to target another machine from the table above.
+    kas configuration files are combined with `:`, in the order `<machine>:<distro>[:<option>...]`. Swap `kas/exmp-q911.yml` to target another machine from the table above.
+
+    | Layer | File | Purpose |
+    |-------|------|---------|
+    | Machine | `kas/exmp-q911.yml`, `kas/exmp-q801.yml`, `kas/exmp-q802.yml` | Target machine |
+    | Distro | `kas/distro-sota.yml` | Default image (Qualcomm multimedia, SOTA) |
+    | Distro | `kas/distro-sota-ros.yml` | Image with Qualcomm robotics SDK (ROS) |
+    | Option | `kas/sbom.yml` | Generate SBOM (SPDX + CycloneDX) |
+
     ```bash
     # Container build image
     kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-sota.yml
+    ```
+    ```bash
+    # Container build ros image
+    kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-sota-ros.yml
     ```
     ```bash
     # Container build image and generate SBOM (SPDX + CycloneDX)
@@ -96,6 +139,7 @@ This repository provide the bsp for following platfroms which base on [Qualcomm 
     ```
     ```bash
     # optional : for shared download & sstate-cache folder
+    # the hash equivalence database (hashserv.db) is kept in SSTATE_DIR too
     export DL_DIR="../downloads"
     export SSTATE_DIR="../sstate-cache"
     ```
@@ -104,17 +148,26 @@ This repository provide the bsp for following platfroms which base on [Qualcomm 
     kas-container --runtime-args "--memory=28g" build
     ```
 
-- Results under `tmp/deploy/`:
+- Results under `build/tmp/deploy/`:
     | Results | Path |
     |--------|------|
-    | Image | `deploy/images/<MACHINE>/qcom-multimedia-image` |
+    | Image | `deploy/images/<MACHINE>/<IMAGE>` |
     | SDK | `deploy/sdk` |
     | SBOM (SPDX 2.2) | `deploy/spdx/2.2/` |
     | SBOM (CycloneDX) | `deploy/cyclonedx-export/<image-recipe>/` |
 
 # Flash Image
 - Follow [this page](https://github.com/InnoIPA/iQ-Studio/blob/main/tutorials/starting-guides/flash-image/README.md).
-- Workflow are based on [tutorial](https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-254/flash_images.html) from Qualcomm.
+- Workflow is based on [tutorial](https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-254/flash_images.html) from Qualcomm.
+
+## CDT file for exmp-q801 / exmp-q802
+The two machines differ only in the CDT (PMIC SKU). Every build deploys **both** CDTs, one folder per machine, next to the `qcomflash` folder:
+```
+<deploy image dir>/<qcomflash folder>/cdt/exmp-q801/cdt.bin   # 4-PMIC SKU (cdt_qcs8275_iq_8275_evk_pro_sku)
+<deploy image dir>/<qcomflash folder>/cdt/exmp-q802/cdt.bin   # 2-PMIC SKU (MONACOAU_IOT_0.1.0)
+```
+- The `cdt.bin` in the root of the `qcomflash` folder is the one of the machine that was built.
+- To flash a board of the other SKU, copy that machine's `cdt/<machine>/cdt.bin` over `cdt.bin` in the `qcomflash` folder (no rename needed), then flash as usual.
 
 # Development
 - For more information about development, please refer to [DEVELOPMENT.md](doc/DEVELOPMENT.md).
@@ -214,5 +267,6 @@ All meta-layers need git management for kas-container, this issue of snapshot.zi
 </details>
 
 # Reference
-- https://github.com/qualcomm-linux/qcom-manifest
-- https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-254/build_landing_page.html
+- https://dragonwingdocs.qualcomm.com/qualcomm-linux-qli
+- https://github.com/qualcomm-linux/meta-qcom.git
+- https://github.com/qualcomm-linux/meta-qcom-robotics-sdk

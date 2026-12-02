@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stesting report - EXCC-Q801</title>
+<style>
+    :root {
+        --bg: #f6f7f9; --card-bg: #ffffff; --text: #1c2128; --muted: #57606a;
+        --border: #d0d7de; --pass: #1a7f37; --pass-bg: #dafbe1;
+        --fail: #cf222e; --fail-bg: #ffebe9; --manual: #9a6700; --manual-bg: #fff8c5;
+        --skip: #57606a; --skip-bg: #eaeef2;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+        font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px; line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { margin-bottom: 1.5rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1rem; }
+    .summary {
+        display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    }
+    .stat {
+        background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+        padding: 0.75rem 1.25rem; min-width: 110px;
+    }
+    .stat .num { font-size: 1.5rem; font-weight: 700; }
+    .stat .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .card {
+        background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+        padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 2px solid var(--border); }
+    tbody tr:last-child td { border-bottom: none; }
+    .casename { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.85rem; width: 34%; }
+    .desc { font-weight: 400; font-family: inherit; color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+    .result-cell { width: 110px; }
+    .code { width: 60px; color: var(--muted); }
+    .detail { color: var(--muted); font-size: 0.85rem; white-space: pre-wrap; word-break: break-word; }
+    .badge {
+        display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+        font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .badge.pass { color: var(--pass); background: var(--pass-bg); }
+    .badge.fail { color: var(--fail); background: var(--fail-bg); }
+    .badge.manual { color: var(--manual); background: var(--manual-bg); }
+    .badge.skip { color: var(--skip); background: var(--skip-bg); }
+    tr.fail td.casename { color: var(--fail); }
+    .meta { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .meta th { text-align: left; color: var(--muted); font-weight: 600; padding: 0.25rem 1rem 0.25rem 0; white-space: nowrap; }
+    .meta td { padding: 0.25rem 0; }
+    .known-issues h3 { font-size: 1rem; margin: 1rem 0 0.4rem; }
+    .known-issues h3:first-child { margin-top: 0; }
+    .known-issues h4, .known-issues h5, .known-issues h6 { margin: 0.8rem 0 0.3rem; }
+    .known-issues p { margin: 0.4rem 0; }
+    .known-issues ul, .known-issues ol { margin: 0.4rem 0; padding-left: 1.4rem; }
+    .known-issues li { margin: 0.15rem 0; }
+    .known-issues code { background: var(--skip-bg); border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.85em; }
+    footer { color: var(--muted); font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <h1>stesting Test Report <span class="badge pass">PASS</span></h1>
+        <div class="subtitle">Board: EXCC-Q801 &middot; Tested: 2026/11/09, 07:36:46</div>
+        <table class="meta"><tr><th>BOARDNAME</th><td>EXCC-Q801</td></tr><tr><th>TESTDATE</th><td>2026/11/09, 07:36:46</td></tr><tr><th>TESTMODE</th><td>auto</td></tr><tr><th>DNA</th><td>1899928138</td></tr><tr><th>VERSION</th><td></td></tr><tr><th>COMPILETIME</th><td>Oct 19 2026,05:32:49</td></tr></table>
+    </header>
+
+    <div class="summary">
+        <div class="stat"><div class="num">33</div><div class="lbl">Total</div></div>
+        <div class="stat"><div class="num" style="color:var(--pass)">28</div><div class="lbl">Pass</div></div>
+        <div class="stat"><div class="num" style="color:var(--fail)">0</div><div class="lbl">Fail</div></div>
+        <div class="stat"><div class="num" style="color:var(--manual)">5</div><div class="lbl">Manual</div></div>
+        <div class="stat"><div class="num" style="color:var(--skip)">0</div><div class="lbl">Skip</div></div>
+    </div>
+
+    
+        <section class="card">
+            <h2>DISPLAY <span class="badge pass">2 cases</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="manual">
+                <td class="casename">DP1<div class='desc'><b>How tested:</b> MANUAL_TEST: 1st DP connector on ae00000; the program does not check sysfs, OP inspects visually</div><div class='desc'><b>Makes it PASS:</b> Picture shown → OP decides (returns 253)</div></td>
+                <td class="result-cell"><span class="badge manual">MANUAL</span></td>
+                <td class="code">253</td>
+                <td class="detail">OP view the screen to check if PASS/FAIL and click GUI app</td>
+            </tr>
+            <tr class="manual">
+                <td class="casename">DP2<div class='desc'><b>How tested:</b> MANUAL_TEST: 2nd DP connector on ae00000; OP inspects visually</div><div class='desc'><b>Makes it PASS:</b> Picture shown → OP decides (returns 253)</div></td>
+                <td class="result-cell"><span class="badge manual">MANUAL</span></td>
+                <td class="code">253</td>
+                <td class="detail">OP view the screen to check if PASS/FAIL and click GUI app</td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>USB <span class="badge pass">8 cases</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">USBC_1<div class='desc'><b>How tested:</b> Plug any USB device into Type-C; match platform-a600000.usb-usbv3-0:1.3</div><div class='desc'><b>Makes it PASS:</b> SS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">USB3_3<div class='desc'><b>How tested:</b> port 3 under hub 1.4; match platform-a600000.usb-usbv3-0:1.4.3</div><div class='desc'><b>Makes it PASS:</b> SS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">USB3_1-2<div class='desc'><b>How tested:</b> port 2 under hub 1.4; match platform-a600000.usb-usbv3-0:1.4.2</div><div class='desc'><b>Makes it PASS:</b> SS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">USB3_1-1<div class='desc'><b>How tested:</b> port 1 under hub 1.4; match platform-a600000.usb-usbv3-0:1.4.1</div><div class='desc'><b>Makes it PASS:</b> SS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">USB2_M2E1<div class='desc'><b>How tested:</b> M.2 E-key card inserted; match platform-a600000.usb-usbv2-0:1.5</div><div class='desc'><b>Makes it PASS:</b> HS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">USB2_M2B1<div class='desc'><b>How tested:</b> M.2 B-key module; match platform-a600000.usb-usbv3-0:1.4.4</div><div class='desc'><b>Makes it PASS:</b> SS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">CN_USB2_1-1<div class='desc'><b>How tested:</b> Plug in a USB device; match platform-a600000.usb-usbv2-0:1.6</div><div class='desc'><b>Makes it PASS:</b> HS enumerated → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">CN_USB2_1-2<div class='desc'><b>How tested:</b> Plug in a USB device; match platform-a400000.usb-usbv2-0:1</div><div class='desc'><b>Makes it PASS:</b> HS enumerated → 0. ⚠️ Short path: any usbv2 device under this HCD will match</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>ETH <span class="badge pass">1 case</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">LAN1<div class='desc'><b>How tested:</b> Interface end0: ifconfig end0 must show IPv4 + MAC; ping -I end0 &lt;own IP&gt; -c 3 (if IP is left empty, only the local interface is verified)</div><div class='desc'><b>Makes it PASS:</b> 3/3 replies → 0; no IPv4 → 3; ping failed → 2</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">9e:a5:61:d7:b2:fd</td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>PCIE <span class="badge pass">2 cases</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">PCIE_M2E1<div class='desc'><b>How tested:</b> 0000:01:00.0 enumerated; LnkSta not compared</div><div class='desc'><b>Makes it PASS:</b> Enumerated → 0; not found → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">Link status : </td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">PCIE_M2M1<div class='desc'><b>How tested:</b> 0001:01:00.0 enumerated; LnkSta compared</div><div class='desc'><b>Makes it PASS:</b> Enumerated and ≥ 16GT/s, ≥ x4 → 0; insufficient → 2; not found → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">Link status : </td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>OTHERS <span class="badge pass">14 cases</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">I2C_TPM<div class='desc'><b>How tested:</b> [ -e /dev/tpm0 ] (node check only, no I2C-layer check)</div><div class='desc'><b>Makes it PASS:</b> Node exists → 0; otherwise 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">TPM_FUNC<div class='desc'><b>How tested:</b> tpm2_getrandom 4</div><div class='desc'><b>Makes it PASS:</b> Success → 0. On DA lockout, run tpm2_dictionarylockout --clear-lockout first</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">SOM_COM<div class='desc'><b>How tested:</b> /dev/ttyHS2 loopback, write test at 115200 and read back ⚠️ tty to be confirmed. Fixture: TX-RX of this port shorted</div><div class='desc'><b>Makes it PASS:</b> test read back within 1 s → 0; otherwise 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">CN_COM1<div class='desc'><b>How tested:</b> /dev/ttyHS1 loopback, same as above</div><div class='desc'><b>Makes it PASS:</b> test read back within 1 s → 0; otherwise 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">UART_DEBUG<div class='desc'><b>How tested:</b> uart_debug_test.sh: stop getty + disable printk, write innodisk to /dev/ttyMSM0 and read back (restored via trap). Fixture: debug UART TX-RX shorted</div><div class='desc'><b>Makes it PASS:</b> innodisk read back within 1 s → 0; otherwise 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">JP_SPI_I2C1-SPI<div class='desc'><b>How tested:</b> spidev_test -D /dev/spidev2.0 -p HelloSPI -s 330000; MOSI↔MISO shorted</div><div class='desc'><b>Makes it PASS:</b> HelloSPI appears exactly 2 times → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">FAN_CTL<div class='desc'><b>How tested:</b> fan_test.sh: write pwm1=255, read fan1_input every 0.5 s</div><div class='desc'><b>Makes it PASS:</b> 3500 ≤ rpm ≤ 30000 → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="manual">
+                <td class="casename">AMP<div class='desc'><b>How tested:</b> MANUAL_TEST: audio_loop_test.sh, CN_AMP1 speaker beeps once per second</div><div class='desc'><b>Makes it PASS:</b> OP hears it → 253; run audio_loop_stop.sh after judging</div></td>
+                <td class="result-cell"><span class="badge manual">MANUAL</span></td>
+                <td class="code">253</td>
+                <td class="detail">Continuous 1 beep/sec on CN_AMP1 speaker (background loop, keeps playing after stesting exits). After PASS run: adb shell bash .../cfg-tool/audio_loop_stop.sh. Return code 253 indicates manual testing required.</td>
+            </tr>
+            <tr class="manual">
+                <td class="casename">AUDIO_JACK<div class='desc'><b>How tested:</b> MANUAL_TEST: same loop, CN_AUDIO1 3.5mm headphone jack</div><div class='desc'><b>Makes it PASS:</b> OP hears it → 253</div></td>
+                <td class="result-cell"><span class="badge manual">MANUAL</span></td>
+                <td class="code">253</td>
+                <td class="detail">Continuous 1 beep/sec on CN_AUDIO1 3.5mm jack (same wm8904 background loop as AMP). After PASS run: adb shell bash .../cfg-tool/audio_loop_stop.sh. Return code 253 indicates manual testing required.</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">BKEY_SIM<div class='desc'><b>How tested:</b> mbimcli --query-subscriber-ready-status (no antenna required)</div><div class='desc'><b>Makes it PASS:</b> Contains Ready state: &#x27;initialized&#x27; → 0; no /dev/cdc-wdm* → 3; not initialized → 2</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="manual">
+                <td class="casename">MIPI_CAMERA<div class='desc'><b>How tested:</b> MANUAL_TEST: mipi-cam-save-image.sh, capture one JPEG each from SOM CN_CSI1/CN_CSI2 + Weston preview</div><div class='desc'><b>Makes it PASS:</b> OP sees picture in both previews → 253; no image captured → 2. MIPI is intentionally not enabled on q801, so 2 is expected</div></td>
+                <td class="result-cell"><span class="badge manual">MANUAL</span></td>
+                <td class="code">253</td>
+                <td class="detail">Dual MIPI cameras (SOM CN_CSI1/CN_CSI2) capture cam0.jpg/cam1.jpg (800x450 JPEG) to cfg-tool dir, then two live preview windows stream on Weston until next run. Return code 253 indicates manual testing required.</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">CN_CAN_FD1<div class='desc'><b>How tested:</b> can_tx_test.sh: can0 ↔ EMUC-B202 bidirectional frame transfer (requires CAN_H/L connected, 120Ω termination, B202 powered)</div><div class='desc'><b>Makes it PASS:</b> Received in both directions → 0</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">RTC<div class='desc'><b>How tested:</b> rtc_test.sh: set RX8130 (driver rtc-ds1307) to 2026-02-13 09:12:00, wait 2 s, read back via sysfs to confirm the clock is running</div><div class='desc'><b>Makes it PASS:</b> Time advances → 0. ⚠️ Overwrites the RTC; run hwclock -w -f /dev/rtc0 afterwards</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">FASTRPC_DSP<div class='desc'><b>How tested:</b> fastrpc_dsp_test.sh: remoteproc running + 9 /dev/fastrpc-* nodes</div><div class='desc'><b>Makes it PASS:</b> 9/9 → 0; missing → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>I2C <span class="badge pass">5 cases</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">I2C_wm8904<div class='desc'><b>How tested:</b> i2cget -f -y BUS/ADDR = 3 / 0x1a: audio codec (sound source for AMP/AUDIO_JACK)</div><div class='desc'><b>Makes it PASS:</b> Responds → 0; no response → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">0x00
+</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">I2C_tca6408<div class='desc'><b>How tested:</b> i2cget -f -y BUS/ADDR = 3 / 0x20: I/O expander</div><div class='desc'><b>Makes it PASS:</b> Responds → 0; no response → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">0xef
+</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">I2C_ina260<div class='desc'><b>How tested:</b> i2cget -f -y BUS/ADDR = 2 / 0x40: current/power monitor</div><div class='desc'><b>Makes it PASS:</b> Responds → 0; no response → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">0x00
+</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">I2C_SOM<div class='desc'><b>How tested:</b> i2cget -f -y BUS/ADDR = 0 / 0x50: SOM-side device (0x50 is a common EEPROM address ⚠️ to be confirmed)</div><div class='desc'><b>Makes it PASS:</b> Responds → 0; no response → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">0xff
+</td>
+            </tr>
+            <tr class="pass">
+                <td class="casename">JP_SPI_I2C1-I2C<div class='desc'><b>How tested:</b> i2cget -f -y BUS/ADDR = 4 / 0x20: shares the same JP_SPI_I2C1 jumper as JP_SPI_I2C1-SPI; only one can be selected</div><div class='desc'><b>Makes it PASS:</b> Responds → 0; no response → 3</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail"></td>
+            </tr></tbody>
+            </table>
+        </section>
+        <section class="card">
+            <h2>GPIO <span class="badge pass">1 case</span></h2>
+            <table>
+                <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
+                <tbody>
+            <tr class="pass">
+                <td class="casename">JP_GPIO1<div class='desc'><b>How tested:</b> sysfs GPIO 561 562 563 564 545 546 547 548, one by one: export→out→write 0→read back→write 1→switch to in→read back</div><div class='desc'><b>Makes it PASS:</b> All 8 pins read back 0 in both phases. ⚠️ A failed export gives a false PASS (atoi(&quot;&quot;)=0); check that /sys/class/gpio/gpioN exists</div></td>
+                <td class="result-cell"><span class="badge pass">PASS</span></td>
+                <td class="code">0</td>
+                <td class="detail">561 562 563 564 545 546 547 548 </td>
+            </tr></tbody>
+            </table>
+        </section>
+
+    
+
+    <footer>Generated by tools/gen_report.py from stesting.log + excc-q801.json + excc-q801.testlist.md</footer>
+</div>
+</body>
+</html>

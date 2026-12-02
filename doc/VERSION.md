@@ -8,6 +8,7 @@
 - [Major](#major)
 - [Minor](#minor)
 - [Patch](#patch)
+- [Test Reports](#test-reports)
 - [Release Notes](#release-notes)
 
 # Overview
@@ -36,6 +37,7 @@
 | 3     | QLI1.8      |
 | 4     | QLI1.9      |
 | 5     | QLI2.0      |
+| 6     | QLI2.1      |
 
 # Patch
 - Bug fix or feature update.
@@ -43,27 +45,46 @@
 - Reset to 0 if Major or Minor update.
 
 
+# Test Reports
+- Each link is pinned to the tag of its release, so old releases keep pointing to their own report.
+
+| Version | exmp-q911 | exmp-q801 |
+|---------|:---------:|:---------:|
+| v2.6.0  | [Report][r260-q911] | [Report][r260-q801] |
+| v2.5.1  | [Report][r251-q911] | - |
+| v2.5.0  | [Report][r250-q911] | - |
+| v2.3.5  | [Report][r235-q911] | - |
+| v2.3.4  | [Report][r234-q911] | - |
+| v2.3.3  | [Report][r233-q911] | - |
+
+[r260-q911]: stesting-report_exmp-q911.html
+[r260-q801]: stesting-report_exmp-q801.html
+<!-- update to following online link when release
+[r260-q911]: https://htmlpreview.github.io/?https://github.com/InnoIPA/meta-iQ__manifest/blob/2.6.0/doc/stesting-report_exmp-q911.html
+[r260-q801]: https://htmlpreview.github.io/?https://github.com/InnoIPA/meta-iQ__manifest/blob/2.6.0/doc/stesting-report_exmp-q801.html 
+-->
+[r251-q911]: https://htmlpreview.github.io/?https://github.com/InnoIPA/meta-iQ__manifest/blob/2.5.1/doc/stesting-report_exmp-q911.html
+[r250-q911]: https://htmlpreview.github.io/?https://github.com/InnoIPA/meta-iQ__manifest/blob/2.5.0/doc/stesting-report_exmp-q911.html
+[r235-q911]: https://github.com/InnoIPA/meta-iQ__manifest/blob/2.3.5/doc/IO_FUNCTION_exmp-q911.md
+[r234-q911]: https://github.com/InnoIPA/meta-iQ__manifest/blob/2.3.4/doc/IO_FUNCTION_exmp-q911.md
+[r233-q911]: https://github.com/InnoIPA/meta-iQ__manifest/blob/2.3.3/doc/IO_FUNCTION_exmp-q911.md
+
 # Release Notes
 
-## v2.5.1 - 2026-10-29
-- feat: new CDT for exmp-q801 (QCS8275) 2 PMICs SKU
-- feat: ethernet0 2.5G, rx-fifo-depth increased for iperf 2.5G performance
-- feat: DSI to DP (Lontium LT9711) function, weston-dp.ini config for DSI 4K support (default off for 2K display)
-- feat: usb1 & usb2 default host mode, usb1 auto switch to device mode for adb if usb-debugging-enabled exists
-- feat: qup1_se3_l2 to qcs8300 pinctrl driver for i2c11 function
-- feat: inno-fan support to exmp-q801
-- feat: patches from qcom for camera stability (cam-dlkm)
-- feat: Ubuntu 24.04 image package and build flow (x15), Ubuntu image naming for CI flow management
-- feat: SBOM (CycloneDX) exported per machine
-- fix: FIT image part for exmp-q801 UEFI hang issue
-- fix: mdio clk rate and phy address
-- fix: tpm function of exmp-q801
-- fix: disable uart6, the function of these qup should be gpio
-- fix: inno-daemon ethernet up missing issue
-- chore: remove unused kconfig and refine fw install
-- chore: fix BB_HASHSERVE_DB_DIR warning
-- chore: refine kas yml files, rename confidential.yml to unify CI entry point
-- doc: update README of Ubuntu build image, fix typo
+## v2.6.0 - Unreleased
+- feat: upgrade to QLI2.1, meta-qcom tag `qli-2.1` (`ea0fdcc2`), linux-qcom 6.18.44, linux-firmware & hexagon-dsp-binaries 20260810, boot binaries 00142
+- feat: `ci/` synced from meta-qcom `qli-2.1` (adds `meta-ai`, `qcomflash` image type moved into meta-qcom machine config)
+- feat: hash equivalence database kept in `SSTATE_DIR` (`BB_HASHSERVE_DB_DIR`) for shared sstate-cache
+- chore: `PREFERRED_VERSION_linux-firmware` pin removed, linux-firmware & hexagon-dsp-binaries versions follow meta-qcom
+- fix: hexagon-dsp-binaries uses upstream 20260810, local 20260622 recipe removed, board entry installed as per-machine `hexagon-dsp-binaries-innodisk-exmp-q911-config` package
+- fix: `lemans-evk.dts` rebased on kernel 6.18.44, `monaco-evk-common.dtsi` follows 6.18.44 (wcn regulators/uart2 bluetooth removed, pcie wake-gpios active low)
+- fix: exma-q911-agx-orin pcie1 pinctrl applied on upstream `pcieport1` root port instead of an own `pcie@1` node
+- fix: lontium-lt9711 kernel patch rebased on 6.18.44 drm/bridge Makefile
+- chore: gflags bbappend removed, meta-oe already fetches gflags from the `main` branch
+- chore: custom boot binaries (`xbl.elf`, `xbl_config.elf`, `devcfg_iot.mbn`) temporarily disabled, QLI2.1 default boot binaries are deployed
+- feat: exmp-q801 stesting report (33 cases: 28 pass, 5 manual, 0 fail)
+- fix: exmp-q801 i2c11 bias pull-up for stability, mipi2 disabled to prevent I/O conflict
+- doc: update documents to QLI2.1
 
 ## v2.5.0 - 2026-09-23
 - feat: exmp-q801 (QCS8275, excc-q801 carrier) EVT platform baseline, base files and device-tree
