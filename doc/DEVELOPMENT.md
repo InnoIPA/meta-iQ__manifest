@@ -6,8 +6,10 @@
 -->
 - [Release flow](#release-flow)
 - [Rules of meta-layers](#rules-of-meta-layers)
-- [I/O Function Table](#io-function-table)
-- [SBOM](#sbom)
+- [Security](#security)
+  - [SBOM](#sbom)
+  - [CRA](#cra)
+  - [CVE](#cve)
 - [Knowing issue](#knowing-issue)
 - [Ubuntu porting](#ubuntu-porting)
 
@@ -21,14 +23,10 @@
     kas-container --ssh-dir ~/.ssh build \
     meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-sota.yml:meta-innodisk-iq/kas/confidential.yml
     ```
-    - robotics image (`qcom-robotics-proprietary-image`)
-    ```bash
-    kas-container --ssh-dir ~/.ssh build \
-    meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-sota-ros.yml:meta-innodisk-iq/kas/confidential.yml
-    ```
-3. Clean build and test functions with stesting(keep the report for github release).
-4. Test run [iqs-streampipe](https://github.com/InnoIPA/iQ-Studio/tree/main/benchmarks/iqs-streampipe) for checking soc internal functions.
-5. Compress following files into `tar.gz`, and generate snapshot of meta-layer with password.
+3. Run `recipes-cve/cve-audit.sh --check` and resolve every `RECHECK` / `MISSING` entry, see [Security](#security).
+4. Clean build and test functions with stesting(keep the report for github release).
+5. Test run [iqs-streampipe](https://github.com/InnoIPA/iQ-Studio/tree/main/benchmarks/iqs-streampipe) for checking soc internal functions.
+6. Compress following files into `tar.gz`, and generate snapshot of meta-layer with password.
     - `images`
     - `ostree_repo`
     - `sdk`
@@ -37,15 +35,15 @@
     # suggest using pigz for parallel process
     tar --transform 's|^|<folder>/|' -cf - * | pigz -p "$(nproc)" > <path>/<file>.tar.gz
     ```
-6. Generate md5sum for all compressed files.
+7. Generate md5sum for all compressed files.
     ```bash
     md5sum ./*.tar.gz ./*.zip > <file>.txt
     ```
-7. Upload compressed files to `S://`.
-8. Github release and:
-    - Upload test result from step 4 & 5.
+8. Upload compressed files to `S://`.
+9. Github release and:
+    - Upload test result from step 4 & 5 and the SBOM / CVE report.
     - Update [I/O Function Table](#io-function-table) in release note. 
-9. Sync forked gitub and update tags & branch if in need, for example:
+10. Sync forked gitub and update tags & branch if in need, for example:
     ```bash
     git remote add upstream https://github.com/aiotads/meta-iQ__confidential
     git fetch upstream --tags
@@ -67,20 +65,31 @@
 - Styles are following [oelint-adv](https://marketplace.visualstudio.com/items?itemName=kweihmann.oelint-vscode).
 - Only bbappend allowed in recipes-bsp.
 - Seperate all hw / fw change by using machine name in bb, consider multiple applicaiton environment.
+- CVE-driven changes go only to `recipes-cve`, see [Security](#security).
+- New packages / services must respect the [Security](#security) baseline (no debug tools, no new open ports, no default credentials without forced change).
+- Use `kas/*.yml` for build-time settings, `ci/base.yml` is the upstream copy and stays untouched (use `:remove` in an overlay instead).
+- Commit message prefix: `feat:` / `fix:` / `chore:` / `doc:` / `cve:`.
 - Definition of recipes folder
     | Name            | Description |
     |-----------------|-------------|
     | recipes-apps    | utilities or service |
     | recipes-bsp     | bbappends for customize platform |
     | recipes-core    | packagegroup-innodisk & main image bbappend |
+    | recipes-cve     | CVE workarounds (exact-version bbappend + `inno-cve` class), audited by `cve-audit.sh` |
     | recipes-library | external libraries |
     | recipes-modules | external modules or kernel modification |
+- Other folders
+    | Name            | Description |
+    |-----------------|-------------|
+    | classes         | shared bbclass (`inno-cve`, `inno-git-info`, `sbom`) |
+    | conf            | layer and machine configuration |
+    | dynamic-layers  | recipes enabled only when another layer is present |
+    | kas             | kas build configs (machine, distro, `cra`, `sbom`, `confidential`) |
+    | ci              | CI scripts and upstream base config |
+    | doc             | development notes and test reports |
 
-# I/O Function Table
-- Per-machine I/O verification is tracked via `stesting` HTML reports. Add a new `stesting-report_<machine>_<date>.html` under `doc/` when a new machine is supported or re-verified.
-    - [stesting-report_exmp-q911.html](stesting-report_exmp-q911.html)
-
-# SBOM
+# Security
+## SBOM
 - SBOM generation (SPDX + CycloneDX) is opt-in via `INHERIT += "sbom"`, see the main [README](../README.md) for the kas/bitbake commands and full output paths.
 - SPDX files land under:
     ```bash
@@ -90,6 +99,24 @@
     ```bash
     build/tmp/deploy/cyclonedx-export/<image-recipe>/
     ```
+
+## CRA
+Shipped images (`distro-sota*.yml`) follow the Cyber Resilience Act baseline. Use a development image (without `kas/cra.yml`) for debugging.
+- [kas/cra.yml](../kas/cra.yml) is included by `kas/distro-sota.yml` (and so by `distro-sota-ros.yml`); `ci/base.yml` stays untouched and unwanted settings are dropped with `:remove`:
+    - `qcom_scm.download_mode=0`, crash does not dump memory.
+    - No empty password / passwordless root / root login image features.
+    - No debug tools (`tools-debug`, gdb), qemu/libvirt, lxc dnsmasq, NFS (rpcbind), netperf, phoronix-test-suite, smbclient, redis server.
+- SSH: `PermitRootLogin no` and `PermitEmptyPasswords no` ([openssh_%.bbappend](../recipes-bsp/openssh/openssh_%.bbappend)).
+- Users: `root` is locked; use `innodisk` (the Weston user, `WESTON_USER` in `conf/layer.conf`) with `sudo`. `innodisk` has no password in the image: at first boot `first-boot-passwd@<tty>.service` asks for it on the display (`tty1`) and on each serial console before Weston or any getty starts; the first tty to answer wins and the other prompts are stopped. Boards OTA-updated from an image without this keep their old `/etc/passwd` / `/etc/shadow`, so a fresh flash is needed. See [innodisk.inc](../recipes-core/qcom-image/innodisk.inc).
+- Firewall: [inno-firewall](../recipes-apps/inno-firewall/inno-firewall_1.0.bb) (nftables), input policy drop, only tcp/22 and udp/5353 open.
+- Removed `libiagt` and `ci/test-keys`.
+- When adding a new package or service, check it does not open a new listening port; otherwise update `nftables.conf` deliberately.
+
+## CVE
+- All CVE-driven changes live only in [recipes-cve/](../recipes-cve/README.md) (exact-version bbappend + [inno-cve.bbclass](../classes/inno-cve.bbclass) metadata), so they can be audited as a group.
+- Before every release run `recipes-cve/cve-audit.sh --check [layers-dir]`; it regenerates the registry in the README and exits 1 on `RECHECK` (base version changed) or `MISSING` (dangling bbappend).
+- Commit message prefix: `cve: CVE-XXXX-YYYY <pkg> <short description>`.
+- The current registry is in [recipes-cve/README.md](../recipes-cve/README.md#registry) (generated by `cve-audit.sh`).
 
 # Knowing issue
 <details>
@@ -221,7 +248,8 @@
 
 # Ubuntu porting
 - Current [released ubuntu](https://ubuntu.com/download/qualcomm-iot) from Canonical are updated dynamically.
-- Should becareful about some little difference in device-tree, caused issue and solution are describe at [ubuntu.dtsi](../recipes-bsp/q911/files/ubuntu.dtsi).
+- Automated build of Ubuntu 26.04 (`exmp-q911`): `kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/distro-ubuntu.yml`, see [recipes-ubuntu/README.md](../recipes-ubuntu/README.md).
+- Should becareful about some little difference in device-tree between the Ubuntu kernel and the QLI kernel, so the Ubuntu image has its own board device tree in [recipes-ubuntu/device-tree](../recipes-ubuntu/device-tree) (a dtb built from the QLI sources did not boot on Ubuntu's kernel).
 - [This repository](https://github.com/aiotads/iQ-ubuntu__confidential) provides debian pkg for fixing qurik between realtek phy and qcom mac(`exmp-q911`).
 <details>
 <summary>Workflow for porting ubuntu:</summary>

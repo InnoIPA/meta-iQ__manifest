@@ -45,7 +45,6 @@ Changes required because `exmp-q911` is a different physical board from the Qual
 | EMUC family — EGPC-B201, EMUC-B202, EMUC-B2S3 (USB-to-CAN) | [recipes-modules/emuc2socketcan](../recipes-modules/emuc2socketcan/emuc2socketcan_1.0.bb) (shared SocketCAN line discipline) | [recipes-apps/emuc-canutil](../recipes-apps/emuc-canutil/emuc-canutil_1.0.bb) (`emucd` daemon, udev rule, systemd template) |
 | F81504A (serial) | [recipes-modules/f81504a](../recipes-modules/f81504a/f81504a_1.0.bb) (f81504a_u3) | — |
 | INA260 (power/current monitor) | in-kernel `hwmon` driver, enabled via [recipes-modules/inno-modules/files/hwmon-ina260.cfg](../recipes-modules/inno-modules/files/hwmon-ina260.cfg) | — |
-| Onboard library shared by EMUC tooling | — | [recipes-library/libiagt](../recipes-library/libiagt/libiagt_1.0.0.bb) |
 
 This is the clearest evidence of ODM scope: a 2nd-dev partner gets a working driver + CLI for every add-on card out of the box, instead of having to write board support for each one.
 

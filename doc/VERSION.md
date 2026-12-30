@@ -71,7 +71,23 @@
 
 # Release Notes
 
-## v2.6.0 - Unreleased
+## v2.6.2 - 2026-12-30
+- feat: users reworked, `root` is locked and `innodisk` (`WESTON_USER`) has sudo, the shipped default password `oelinux123` is removed
+- feat: `first-boot-passwd@<tty>.service` asks for the `innodisk` password at first boot on the display (`tty1`) and every serial console, before Weston or any getty starts; the first tty to answer wins. Boards OTA-updated from an older image keep their old `/etc/shadow`, flash a fresh image
+- feat: `partition_ufs/` and `partition_emmc/` of the machine's SKU are shipped inside the `qcomflash` folder, one package can be flashed on UFS or eMMC storage without rebuilding
+- feat: intel ice LAN card support (`linux-firmware-ice`, kernel config)
+- chore: usb-test-mode bumped to `de8ccc1` (skips the xHCI USB 2.0 root hub in auto mode), built through its upstream Makefile and man page installed
+- chore: `kas/sbom.lock.yml` removed, `meta-cyclonedx` commit pinned in `kas/sbom.yml`
+- cve: includes the 2.6.1-cve updates below
+- doc: DEVELOPMENT.md user/password notes and CVE registry, README release table
+
+## v2.6.1-cve - 2026-12-14
+- cve: CVE-2026-98432 linux-qcom ipv4 `inet_opt`/`ireq_opt` freed after an RCU grace period (backport patch)
+- cve: CVE-2026-123158 openssh 10.3p1 judged not affected (needs musl and no PAM), recorded as mitigation
+- fix: `cve-audit.sh` compares the PV BitBake builds (kernel, `*_git` and unversioned recipes) and stops when BitBake cannot run
+- chore: CVE registry updated for linux-qcom 6.18.44 and openssh 10.3p1
+
+## v2.6.0 - 2026-12-04
 - feat: upgrade to QLI2.1, meta-qcom tag `qli-2.1` (`ea0fdcc2`), linux-qcom 6.18.44, linux-firmware & hexagon-dsp-binaries 20260810, boot binaries 00142
 - feat: `ci/` synced from meta-qcom `qli-2.1` (adds `meta-ai`, `qcomflash` image type moved into meta-qcom machine config)
 - feat: hash equivalence database kept in `SSTATE_DIR` (`BB_HASHSERVE_DB_DIR`) for shared sstate-cache

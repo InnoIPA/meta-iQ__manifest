@@ -53,7 +53,8 @@ kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/dist
 # Latest release
 | [Version](doc/VERSION.md) | Date | Status | Description |
 |---------|------|:------:|-------------|
-| [v2.6.0](../../releases/tag/2.6.0) | TBD | 🚧 | Upgrade to QLI2.1. |
+| [v2.6.2](../../releases/tag/2.6.2) | 2026-12-30 | ✅ | First-boot password for `innodisk` (root locked), UFS/eMMC partition folders in qcomflash, intel ice LAN card, CVE fixes. |
+| [v2.6.0](../../releases/tag/2.6.0) | 2026-12-04 | ✅ | Upgrade to QLI2.1. |
 | [v2.5.1](../../releases/tag/2.5.1) | 2026-10-29 | ✅ | Fix inno-daemon ethernet up missing issue, ubuntu image build refinement. |
 
 ✅ Released · 🚧 Developing
@@ -159,6 +160,14 @@ kas-container build meta-innodisk-iq/kas/exmp-q911.yml:meta-innodisk-iq/kas/dist
 # Flash Image
 - Follow [this page](https://github.com/InnoIPA/iQ-Studio/blob/main/tutorials/starting-guides/flash-image/README.md).
 - Workflow is based on [tutorial](https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-254/flash_images.html) from Qualcomm.
+
+## Storage: UFS / eMMC
+The `qcomflash` folder ships the partition tables of the machine's SKU for both storage types, so the same package can be flashed without a rebuild:
+- Root of the folder: UFS files (as before).
+- `partition_ufs/` and `partition_emmc/`: rawprogram/patch/gpt files of each storage. To flash eMMC, copy `partition_emmc/*` over the root files and run `qdl --storage emmc`, see [eMMC boot issue](doc/DEVELOPMENT.md#knowing-issue).
+
+## First boot: set password
+Images ship with `root` locked and no password for `innodisk`. At first boot the board asks for the `innodisk` password on the display (`tty1`) and on the serial console; the first one answered wins. Use `innodisk` with `sudo` afterwards, details in [DEVELOPMENT.md](doc/DEVELOPMENT.md#cra).
 
 ## CDT file for exmp-q801 / exmp-q802
 The two machines differ only in the CDT (PMIC SKU). Every build deploys **both** CDTs, one folder per machine, next to the `qcomflash` folder:

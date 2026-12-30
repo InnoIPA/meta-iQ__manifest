@@ -73,8 +73,8 @@
 <div class="wrap">
     <header>
         <h1>stesting Test Report <span class="badge pass">PASS</span></h1>
-        <div class="subtitle">Board: EXCC-Q911 &middot; Tested: 2026/09/23, 15:40:08</div>
-        <table class="meta"><tr><th>BOARDNAME</th><td>EXCC-Q911</td></tr><tr><th>TESTDATE</th><td>2026/09/23, 15:40:08</td></tr><tr><th>TESTMODE</th><td>auto</td></tr><tr><th>DNA</th><td>321307417</td></tr><tr><th>VERSION</th><td></td></tr><tr><th>COMPILETIME</th><td>May 30 2025,00:42:35</td></tr></table>
+        <div class="subtitle">Board: EXCC-Q911 &middot; Tested: 2026/12/04, 10:27:21</div>
+        <table class="meta"><tr><th>BOARDNAME</th><td>EXCC-Q911</td></tr><tr><th>TESTDATE</th><td>2026/12/04, 10:27:21</td></tr><tr><th>TESTMODE</th><td>auto</td></tr><tr><th>DNA</th><td>3960875475</td></tr><tr><th>VERSION</th><td>v0.0.8-134-ge374e18</td></tr><tr><th>COMPILETIME</th><td>Dec 4 2026,10:01:21</td></tr></table>
     </header>
 
     <div class="summary">
@@ -92,19 +92,19 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="manual">
-                <td class="casename">DP1<div class='desc'><b>How tested:</b> 1st DP connector on the 22000000 card (card0-DP-1)</div><div class='desc'><b>Makes it PASS:</b> Screen shows a proper picture -&gt; OP presses PASS in the GUI (returns 253). If MANUAL_TEST is removed, the automatic check is the common mechanism above</div></td>
+                <td class="casename">DP1<div class='desc'><b>How tested:</b> MANUAL_TEST: 1st DP of 22000000 (card0-DP-1); OP looks at the monitor</div><div class='desc'><b>Makes it PASS:</b> Picture is correct -&gt; OP presses PASS in the GUI (returns 253)</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
                 <td class="detail">OP view the screen to check if PASS/FAIL and click GUI app</td>
             </tr>
             <tr class="manual">
-                <td class="casename">EDP_Panel<div class='desc'><b>How tested:</b> 2nd DP connector on the 22000000 card (card0-DP-2), driven through the eDP PHY</div><div class='desc'><b>Makes it PASS:</b> Panel shows a proper picture -&gt; 253</div></td>
+                <td class="casename">EDP_Panel<div class='desc'><b>How tested:</b> MANUAL_TEST: 2nd DP of 22000000 (card0-DP-2, eDP PHY); OP looks at the panel</div><div class='desc'><b>Makes it PASS:</b> Same (returns 253)</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
                 <td class="detail">OP view the screen to check if PASS/FAIL and click GUI app</td>
             </tr>
             <tr class="manual">
-                <td class="casename">DP2<div class='desc'><b>How tested:</b> 1st DP connector on the ae00000 card (card1-DP-3)</div><div class='desc'><b>Makes it PASS:</b> Screen shows a proper picture -&gt; 253</div></td>
+                <td class="casename">DP2<div class='desc'><b>How tested:</b> MANUAL_TEST: 1st DP of ae00000 (card1-DP-3); OP looks at the monitor</div><div class='desc'><b>Makes it PASS:</b> Same (returns 253)</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
                 <td class="detail">OP view the screen to check if PASS/FAIL and click GUI app</td>
@@ -117,49 +117,49 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">USB3_3<div class='desc'><b>How tested:</b> HCD 0 (a800000) hub port 1; matches platform-xhci-hcd.0.auto-usbv2-0:1.1</div><div class='desc'><b>Makes it PASS:</b> The port enumerates at least at HS -&gt; 0. Name says USB3 but the PATH is usbv2, so SS never being trained still PASSes</div></td>
+                <td class="casename">USB3_3<div class='desc'><b>How tested:</b> Plug any USB device; match xhci-hcd.0 … usbv2-0:1.1</div><div class='desc'><b>Makes it PASS:</b> Enumerates at least at HS -&gt; 0. Named USB3 but only checks USB2 — passes even if SS is dead</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB3_2-2<div class='desc'><b>How tested:</b> HCD N (a400000) hub port 2; matches platform-xhci-hcd.N.auto-usbv2-0:1.2</div><div class='desc'><b>Makes it PASS:</b> Same, HS enumeration only</div></td>
+                <td class="casename">USB3_2-2<div class='desc'><b>How tested:</b> Match xhci-hcd.1 … usbv2-0:1.2</div><div class='desc'><b>Makes it PASS:</b> HS enumeration -&gt; 0 (USB2 only, same caveat)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB3_2-1<div class='desc'><b>How tested:</b> HCD N (a400000) hub port 1; matches platform-xhci-hcd.N.auto-usbv2-0:1.1</div><div class='desc'><b>Makes it PASS:</b> Same</div></td>
+                <td class="casename">USB3_2-1<div class='desc'><b>How tested:</b> Match xhci-hcd.1 … usbv2-0:1.1</div><div class='desc'><b>Makes it PASS:</b> HS enumeration -&gt; 0 (USB2 only, same caveat)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB3_1-2<div class='desc'><b>How tested:</b> HCD 0 (a800000) SS hub port 3; matches platform-xhci-hcd.0.auto-usbv3-0:1.3</div><div class='desc'><b>Makes it PASS:</b> Requires SS enumeration -&gt; 0; an HS-only link falls onto the usbv2 path and returns 3</div></td>
+                <td class="casename">USB3_1-2<div class='desc'><b>How tested:</b> Plug a USB 3.0 flash drive; match xhci-hcd.0 … usbv3-0:1.3</div><div class='desc'><b>Makes it PASS:</b> SS enumeration -&gt; 0; a USB 2.0 device or an HS-only link -&gt; 3</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB3_1-1<div class='desc'><b>How tested:</b> HCD 0 (a800000) SS hub port 2; matches platform-xhci-hcd.0.auto-usbv3-0:1.2</div><div class='desc'><b>Makes it PASS:</b> Same, SS enumeration -&gt; 0</div></td>
+                <td class="casename">USB3_1-1<div class='desc'><b>How tested:</b> Plug a USB 3.0 flash drive; match xhci-hcd.0 … usbv3-0:1.2</div><div class='desc'><b>Makes it PASS:</b> SS enumeration -&gt; 0</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB2_M2E1<div class='desc'><b>How tested:</b> M.2 E-key slot&#x27;s USB2 pair (WiFi/BT module); matches platform-xhci-hcd.N.auto-usbv2-0:1.3</div><div class='desc'><b>Makes it PASS:</b> E-key card plugged in and enumerates at HS -&gt; 0. The PCIe half of the same slot is #16 PCIE_M2E1</div></td>
+                <td class="casename">USB2_M2E1<div class='desc'><b>How tested:</b> M.2 E-key USB2 pair (BT of the Wi-Fi card); match xhci-hcd.1 … usbv2-0:1.3</div><div class='desc'><b>Makes it PASS:</b> E-key card enumerates on USB2 -&gt; 0. The PCIe half is #15</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">USB2_M2B1<div class='desc'><b>How tested:</b> M.2 B-key (4G/5G module); matches platform-xhci-hcd.0.auto-usbv3-0:1.4</div><div class='desc'><b>Makes it PASS:</b> Module enumerates at SS -&gt; 0. Whether the SIM can be read is #24 BKEY_SIM</div></td>
+                <td class="casename">USB2_M2B1<div class='desc'><b>How tested:</b> M.2 B-key 4G/5G module; match xhci-hcd.0 … usbv3-0:1.4</div><div class='desc'><b>Makes it PASS:</b> Module enumerates at SS -&gt; 0 (named USB2, but the path requires usbv3). Whether the SIM can be read is #26</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">CN_USB2_1<div class='desc'><b>How tested:</b> On-board USB2 wafer connector; matches platform-xhci-hcd.N.auto-usbv2-0:1.4</div><div class='desc'><b>Makes it PASS:</b> Device plugged in and enumerates at HS -&gt; 0</div></td>
+                <td class="casename">CN_USB2_1<div class='desc'><b>How tested:</b> On-board USB2 wafer (fixture Dual Port USB2.0 cable); match xhci-hcd.1 … usbv2-0:1.4</div><div class='desc'><b>Makes it PASS:</b> HS enumeration -&gt; 0</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
@@ -172,16 +172,16 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">LAN0<div class='desc'><b>How tested:</b> SoC-integrated EMAC (23000000.ethernet, driver qcom-ethqos, not PCIe)</div><div class='desc'><b>Makes it PASS:</b> eth0 has IPv4+MAC and 3/3 self-pings return -&gt; 0; no IPv4 -&gt; 3</div></td>
+                <td class="casename">LAN0<div class='desc'><b>How tested:</b> end0 (SoC EMAC 23000000.ethernet, qcom-ethqos), empty IP -&gt; pings itself</div><div class='desc'><b>Makes it PASS:</b> IPv4 + MAC present and all 3 pings answered -&gt; 0. No cable / no IP -&gt; 3</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
-                <td class="detail">f8:01:23:45:67:89</td>
+                <td class="detail">192.168.3.45<br>f8:02:78:25:18:5b</td>
             </tr>
             <tr class="pass">
-                <td class="casename">LAN1<div class='desc'><b>How tested:</b> Same, 23040000.ethernet</div><div class='desc'><b>Makes it PASS:</b> Same</div></td>
+                <td class="casename">LAN1<div class='desc'><b>How tested:</b> end1 (23040000.ethernet), empty IP -&gt; pings itself</div><div class='desc'><b>Makes it PASS:</b> Same</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
-                <td class="detail"></td>
+                <td class="detail">192.168.3.46<br>f8:02:78:25:18:5c</td>
             </tr></tbody>
             </table>
         </section>
@@ -191,16 +191,16 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">PCIE_M2E1<div class='desc'><b>How tested:</b> M.2 E-key slot (Intel AX210 as measured), 0000:01:00.0</div><div class='desc'><b>Makes it PASS:</b> Enumeration only (no SPEED/WIDTH, so swapping the module can&#x27;t false-FAIL). A PASS does not mean WiFi works — it only proves PCIe reaches the card</div></td>
+                <td class="casename">PCIE_M2E1<div class='desc'><b>How tested:</b> M.2 E-key card (fixture Intel AX210), 0000:01:00.0</div><div class='desc'><b>Makes it PASS:</b> Enumeration only (no SPEED/WIDTH, so a different module cannot false-FAIL). A PASS does not mean Wi-Fi works</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail">Link status : Speed 2.5GT/s, Width x1</td>
             </tr>
             <tr class="pass">
-                <td class="casename">PCIE_M2M1<div class='desc'><b>How tested:</b> M.2 M-key SSD (fixture: Innodisk 4TG2-P), 0001:01:00.0, sits directly under the domain1 root port (no switch in between)</div><div class='desc'><b>Makes it PASS:</b> &gt;= 16GT/s x4 -&gt; 0. A sudden code 3 first check the BSP iommu-map patch; if that&#x27;s fine, confirm the card is seated</div></td>
+                <td class="casename">PCIE_M2M1<div class='desc'><b>How tested:</b> M.2 M-key SSD (fixture Innodisk 4TG2-P), directly under domain 1 at 0001:01:00.0</div><div class='desc'><b>Makes it PASS:</b> Enumerated and LnkSta &gt;= 16GT/s x4 -&gt; 0. If it returns 3 with a card fitted, check the BSP iommu-map patch first</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
-                <td class="detail">Link status : Speed 16GT/s, Width x4</td>
+                <td class="detail">Link status : Link status : Speed 16GT/s, Width x4</td>
             </tr></tbody>
             </table>
         </section>
@@ -210,85 +210,85 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">SPI_TPM<div class='desc'><b>How tested:</b> [ -e /dev/tpm0 ] (SPI TPM 2.0, a80000.spi-&gt;spi17.0) — node existence only</div><div class='desc'><b>Makes it PASS:</b> /dev/tpm0 exists -&gt; 0</div></td>
+                <td class="casename">SPI_TPM<div class='desc'><b>How tested:</b> [ -e /dev/tpm0 ] (a80000.spi -&gt; spi17.0)</div><div class='desc'><b>Makes it PASS:</b> Node exists -&gt; 0 (node only; the function check is #18)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">TPM_FUNC<div class='desc'><b>How tested:</b> tpm2_getrandom 4 &gt; /dev/null — actually issues a TPM2 command for random bytes</div><div class='desc'><b>Makes it PASS:</b> Command succeeds -&gt; 0. After repeated hard power-cycles the TPM can enter DA lockout (0x921); clear it with tpm2_dictionarylockout --clear-lockout</div></td>
+                <td class="casename">TPM_FUNC<div class='desc'><b>How tested:</b> tpm2_getrandom 4</div><div class='desc'><b>Makes it PASS:</b> Command succeeds -&gt; 0. Repeated hard power-offs can trigger DA lockout (0x921); clear with tpm2_dictionarylockout --clear-lockout</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">SOM_COM<div class='desc'><b>How tested:</b> /dev/ttyHS1 loopback: stty 115200 raw -echo -&gt; background timeout 1 cat -&gt; echo test -&gt; compare the read-back</div><div class='desc'><b>Makes it PASS:</b> Reads back test within 1s -&gt; 0; otherwise 3 (this port&#x27;s TX-RX must be shorted)</div></td>
+                <td class="casename">SOM_COM<div class='desc'><b>How tested:</b> /dev/ttyHS1 self loopback, TX-RX shorted on that port</div><div class='desc'><b>Makes it PASS:</b> Reads back its own test within 1s -&gt; 0, otherwise 3</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">CN_COM1<div class='desc'><b>How tested:</b> Same, on /dev/ttyHS2</div><div class='desc'><b>Makes it PASS:</b> Same, reads back test -&gt; 0</div></td>
+                <td class="casename">CN_COM1<div class='desc'><b>How tested:</b> /dev/ttyHS2 self loopback, TX-RX shorted on that port</div><div class='desc'><b>Makes it PASS:</b> Same</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">UART_DEBUG<div class='desc'><b>How tested:</b> uart_debug_test.sh: stops serial-getty@ttyMSM0 and silences printk, writes innodisk and reads it back (a trap always restores getty/printk)</div><div class='desc'><b>Makes it PASS:</b> Reads back innodisk within 1s -&gt; 0. Prereq: debug UART TX-RX shorted</div></td>
+                <td class="casename">UART_DEBUG<div class='desc'><b>How tested:</b> uart_debug_test.sh: stops serial-getty@ttyMSM0 and silences printk, writes innodisk and reads it back (a trap always restores getty and printk)</div><div class='desc'><b>Makes it PASS:</b> Reads back innodisk within 1s -&gt; 0. Prereq: debug UART TX-RX shorted</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">JP_SPI_I2C1-SPI<div class='desc'><b>How tested:</b> spidev_test -D /dev/spidev16.0 -v -p &quot;HelloSPI&quot; -s 330000, JP_SPI_I2C1 jumper set to SPI, MOSI&lt;-&gt;MISO shorted</div><div class='desc'><b>Makes it PASS:</b> `\</div></td>
+                <td class="casename">JP_SPI_I2C1-SPI<div class='desc'><b>How tested:</b> spidev_test -D /dev/spidev16.0 -v -p HelloSPI -s 330000, jumper on SPI, MOSI-MISO shorted</div><div class='desc'><b>Makes it PASS:</b> HelloSPI (with its delimiters) appears exactly twice in the output (TX + RX) -&gt; 0. RX all 0xFF = not shorted -&gt; 3</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">FAN_CTL<div class='desc'><b>How tested:</b> fan_test.sh: stops inno-fan.service (it rewrites pwm1 every 5s otherwise) -&gt; writes pwm1=255 -&gt; reads fan1_input every 0.5s for up to 6s; a trap always restores the pwm value and the service</div><div class='desc'><b>Makes it PASS:</b> Speed &gt;= 3500 rpm and &lt;= 30000 rpm -&gt; 0 (this DUT measured ~5294-5672 rpm at full speed). Timeout or pwm1 not writable -&gt; 3. Prereq: the 4-pin fan needs both PWM and TACH connected</div></td>
+                <td class="casename">FAN_CTL<div class='desc'><b>How tested:</b> fan_test.sh: stops inno-fan.service -&gt; writes pwm1=255 -&gt; reads hwmon50/fan1_input every 0.5s for up to 6s; a trap restores the pwm value and the service</div><div class='desc'><b>Makes it PASS:</b> Speed &gt;= 3500 rpm and &lt;= 30000 rpm -&gt; 0 (~5670 rpm measured at full speed; idle pwm 64 is ~1890 rpm and fails, so a PASS also proves the PWM write took effect)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="manual">
-                <td class="casename">AMP<div class='desc'><b>How tested:</b> audio_loop_test.sh: starts a fully detached background beep loop on the wm8904 Line Out (once per second), shared with #25</div><div class='desc'><b>Makes it PASS:</b> OP hears a steady once-per-second beep -&gt; presses PASS in the GUI (returns 253). Must be stopped afterwards: adb shell bash cfg-tool/audio_loop_stop.sh (do not inline pkill — the pattern matches the shell&#x27;s own command line and kills itself first)</div></td>
+                <td class="casename">AMP<div class='desc'><b>How tested:</b> MANUAL_TEST: audio_loop_test.sh detaches a background loop, wm8904 Line Out -&gt; AMP, one beep per second (keeps running after stesting exits)</div><div class='desc'><b>Makes it PASS:</b> OP hears a steady 1 beep/sec -&gt; press PASS in the GUI (returns 253). Must be stopped by hand: adb shell bash $D/cfg-tool/audio_loop_stop.sh</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
-                <td class="detail">Continuous 1 beep/sec on AMP speaker (background loop, keeps playing after stesting exits). After PASS run: adb shell bash .../cfg-tool/audio_loop_stop.sh. Return code 253 indicates manual testing required.</td>
+                <td class="detail">Continuous 1 beep/sec on 2.5mm headphone jack (same wm8904 background loop as AMP). After PASS run: adb shell bash .../cfg-tool/audio_loop_stop.sh. Return code 253 indicates manual testing required.</td>
             </tr>
             <tr class="manual">
-                <td class="casename">AUDIO_JACK<div class='desc'><b>How tested:</b> Same codec, same loop as #24, routed through HP Out to the 2.5mm jack instead</div><div class='desc'><b>Makes it PASS:</b> OP hears a once-per-second beep through headphones -&gt; 253. Stopped the same way as #24</div></td>
+                <td class="casename">AUDIO_JACK<div class='desc'><b>How tested:</b> MANUAL_TEST: shares the AMP background loop (HP Out -&gt; 2.5mm jack); returns at once if already running</div><div class='desc'><b>Makes it PASS:</b> OP hears 1 beep/sec on headphones -&gt; 253. Stop the same way as AMP</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
                 <td class="detail">Continuous 1 beep/sec on 2.5mm headphone jack (same wm8904 background loop as AMP). After PASS run: adb shell bash .../cfg-tool/audio_loop_stop.sh. Return code 253 indicates manual testing required.</td>
             </tr>
             <tr class="pass">
-                <td class="casename">BKEY_SIM<div class='desc'><b>How tested:</b> Takes the first /dev/cdc-wdm*, runs mbimcli --query-subscriber-ready-status</div><div class='desc'><b>Makes it PASS:</b> Output contains Ready state: &#x27;initialized&#x27; (module read the SIM) -&gt; 0. Network registration is deliberately not checked, so no antenna is needed</div></td>
+                <td class="casename">BKEY_SIM<div class='desc'><b>How tested:</b> First /dev/cdc-wdm*, mbimcli -p --query-subscriber-ready-status</div><div class='desc'><b>Makes it PASS:</b> Ready state = initialized (the module read the SIM) -&gt; 0. Network registration is deliberately not checked, so no antenna or coverage is needed</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="manual">
-                <td class="casename">MIPI_CAMERA<div class='desc'><b>How tested:</b> mipi-cam-save-image.sh: installs the ev8m_oom1 camera bins -&gt; captures one 800x450 JPEG per camera (cam0.jpg/cam1.jpg) -&gt; opens two live preview windows on Weston that keep streaming</div><div class='desc'><b>Makes it PASS:</b> OP sees both preview windows showing a picture -&gt; presses PASS in the GUI (returns 253). Capture/stream failure (still no image after 3 retries) -&gt; 2</div></td>
+                <td class="casename">MIPI_CAMERA<div class='desc'><b>How tested:</b> MANUAL_TEST: mipi-cam-save-image.sh grabs one 800x450 JPEG per camera (EV8M-OOM1, cam0.jpg/cam1.jpg), then opens two live previews on Weston</div><div class='desc'><b>Makes it PASS:</b> OP sees an image in both preview windows -&gt; 253. An incomplete /usr/lib/camera gives Failed to Open Camera</div></td>
                 <td class="result-cell"><span class="badge manual">MANUAL</span></td>
                 <td class="code">253</td>
                 <td class="detail">Dual MIPI cameras capture cam0.jpg/cam1.jpg (800x450 JPEG) to cfg-tool dir, then two live preview windows stream on Weston until next run. Return code 253 indicates manual testing required.</td>
             </tr>
             <tr class="pass">
-                <td class="casename">CN_CAN_FD1<div class='desc'><b>How tested:</b> can_tx_test.sh: on-board can0 (mcp251xfd) &lt;-&gt; EMUC-B202&#x27;s emuccanX; bitrate auto-synced from /etc/innodisk/emuc-can.conf; sends test frames both ways and auto-detects which emuccanX is actually wired</div><div class='desc'><b>Makes it PASS:</b> Test frames received in both directions -&gt; 0; can0 fails to come up, or nothing is received on any channel -&gt; 3 (check CAN_H/CAN_L wiring, 120 ohm termination, whether the B202 is powered)</div></td>
+                <td class="casename">CN_CAN_FD1<div class='desc'><b>How tested:</b> can_tx_test.sh: can0 (SPI-to-CAN, mcp251xfd) against EMUC-B202 (emuccanX auto-detected); bitrate synced from /etc/innodisk/emuc-can.conf; frames both ways 123#11223344 / 321#AABBCCDD</div><div class='desc'><b>Makes it PASS:</b> Both directions received -&gt; 0; nothing received -&gt; 3 (check wiring, 120 ohm termination, B202 power and emuc-can.service)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">RTC<div class='desc'><b>How tested:</b> hwclock --set --date=&quot;2026-02-13 09:12:00&quot; -&gt; sleep 2 -&gt; hwclock -r (external RTC RX8130)</div><div class='desc'><b>Makes it PASS:</b> Both hwclock calls succeed (exit 0) -&gt; 0. Only checks the command succeeded — the time value itself is never compared, and this does overwrite the RTC to 2026-02-13 — run hwclock -w afterwards to restore it from system time</div></td>
+                <td class="casename">RTC<div class='desc'><b>How tested:</b> hwclock --set to 2026-02-13 09:12:00 -&gt; wait 2s -&gt; hwclock -r -f /dev/rtc0 (RX8130, 4-0032)</div><div class='desc'><b>Makes it PASS:</b> Both hwclock calls succeed -&gt; 0. Does not check that the clock ticks, and rewrites the RTC to 2026-02-13; restore with hwclock -w -f /dev/rtc0</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
             </tr>
             <tr class="pass">
-                <td class="casename">FASTRPC_DSP<div class='desc'><b>How tested:</b> fastrpc_dsp_test.sh: polls for all 9 /dev/fastrpc-* nodes (adsp/cdsp/cdsp1/gpdsp0/gpdsp1, each plus its secure variant)</div><div class='desc'><b>Makes it PASS:</b> All 9/9 nodes present -&gt; 0; any missing -&gt; 3 (a missing cdsp* breaks the customer&#x27;s NPU/QNN path)</div></td>
+                <td class="casename">FASTRPC_DSP<div class='desc'><b>How tested:</b> fastrpc_dsp_test.sh: remoteproc (adsp/cdsp0/cdsp1/gpdsp0/gpdsp1) all running, /dev/fastrpc-* nodes present</div><div class='desc'><b>Makes it PASS:</b> 9/9 nodes present -&gt; 0 (the NPU runs on the cDSP HTP, so this also covers the NPU path)</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail"></td>
@@ -301,39 +301,38 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">I2C_wm8904<div class='desc'><b>How tested:</b> Wolfson WM8904 audio codec, bus 0 / 0x1a (source of the sound in #24/#25)</div><div class='desc'><b>Makes it PASS:</b> i2cget -f -y 0 0x1a returns a value -&gt; 0</div></td>
+                <td class="casename">I2C_wm8904<div class='desc'><b>How tested:</b> WM8904 audio codec, bus 0 / 0x1a (the sound source for #24 / #25)</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail">0x89
 </td>
             </tr>
             <tr class="pass">
-                <td class="casename">I2C_tca6408<div class='desc'><b>How tested:</b> TI TCA6408 I/O expander (gpiochip711), bus 0 / 0x20</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0</div></td>
+                <td class="casename">I2C_tca6408<div class='desc'><b>How tested:</b> TCA6408 I/O expander (gpiochip711), bus 0 / 0x20</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail">0xfc
 </td>
             </tr>
             <tr class="pass">
-                <td class="casename">I2C_ina260<div class='desc'><b>How tested:</b> TI INA260 current/power monitor, bus 0 / 0x40</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0</div></td>
+                <td class="casename">I2C_ina260<div class='desc'><b>How tested:</b> INA260 current/power monitor, config says bus 1 / 0x40</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0. Caution: explain.md measured it on bus 0 (0-0040); confirm which bus is right</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail">0x00
 </td>
             </tr>
             <tr class="pass">
-                <td class="casename">I2C_SOM<div class='desc'><b>How tested:</b> Device on the SOM-side I2C, bus 2 / 0x20</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0; empty -&gt; 3 (fixture/SOM side not connected)</div></td>
+                <td class="casename">I2C_SOM<div class='desc'><b>How tested:</b> SOM-side I2C (894000.i2c), bus 2 / 0x20</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0; fixture not connected -&gt; 3</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
                 <td class="detail">0xff
 </td>
             </tr>
             <tr class="pass">
-                <td class="casename">JP_SPI_I2C1-I2C<div class='desc'><b>How tested:</b> JP_SPI_I2C1 jumper&#x27;s I2C pins (same connector as #22, switched to I2C mode), bus 3 / 0x20</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0. When the jumper is set to SPI this naturally reads nothing</div></td>
+                <td class="casename">JP_SPI_I2C1-I2C<div class='desc'><b>How tested:</b> I2C pins of the JP_SPI_I2C1 jumper (88c000.i2c), bus 3 / 0x20, jumper on I2C</div><div class='desc'><b>Makes it PASS:</b> Returns a value -&gt; 0. Same header as #22, other mode</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
-                <td class="detail">0xff
-</td>
+                <td class="detail"></td>
             </tr></tbody>
             </table>
         </section>
@@ -343,17 +342,48 @@
                 <thead><tr><th>Case</th><th>Result</th><th>Code</th><th>Detail</th></tr></thead>
                 <tbody>
             <tr class="pass">
-                <td class="casename">CN_GPIO1<div class='desc'><b>How tested:</b> 8 sysfs GPIOs 678-685 (= TLMM GPIO_118-GPIO_125), each exported -&gt; out -&gt; write 0 -&gt; read back, then write 1 -&gt; switch to in -&gt; read back</div><div class='desc'><b>Makes it PASS:</b> All 8 pins pass both stages reading 0 -&gt; 0. Stage 1 (write 0, read 0) failure -&gt; 2 (pin stuck high / shorted to VCC / can&#x27;t be driven); stage 2 (write 1, switch to in, read 0) failure -&gt; 3 (floating pin not pulled low — usually the fixture isn&#x27;t connected)</div></td>
+                <td class="casename">CN_GPIO1<div class='desc'><b>How tested:</b> sysfs 678~685 (= f000000.pinctrl base 560 + TLMM GPIO_118~GPIO_125), two-stage write/read per pin</div><div class='desc'><b>Makes it PASS:</b> All 8 pins read 0 in both stages -&gt; 0. Beware: a failed export gives atoi(&quot;&quot;)=0 and false-PASSes — when verifying by hand, confirm /sys/class/gpio/gpioN actually exists</div></td>
                 <td class="result-cell"><span class="badge pass">PASS</span></td>
                 <td class="code">0</td>
-                <td class="detail"></td>
+                <td class="detail">678 679 680 681 682 683 684 685 </td>
             </tr></tbody>
             </table>
         </section>
 
-    
+    <section class="card known-issues">
+        <h2>Known Issues</h2>
+        <p>EXMA-Q911 + JS-S02 + TEST_BOARD_20230509，跑 <code>b2b-js02-qli2.json</code>（QLI 2.x）時 <strong>已知、已分析過</strong>的問題。看到下列 FAIL/SKIP 先對照這裡，不要當成新的板子缺陷往 HW 送。</p>
+<p>最後驗證：<strong>2026-10-22，image v0.5.1（<code>v0.5.0-32-gc8a6b96-dirty</code>），DUT <code>4416d496</code></strong>。 背景與完整佐證：<code>b2b-js02-qli2.explain.md</code> 和 <code>doc/qli18-vs-qli20/</code>（10 份 diff）。</p>
+<h4>目前仍存在</h4>
+<h5>1. MIPI camera：DTB 仍把 CCI/ISP 關掉（SKIP）</h5>
+<p><code>CAMERA_MIPI_120PIN_EYZZ</code> 固定 SKIP。2026-10-22 重查，三件事裡 1、2 仍在：</p>
+<ol><li><code>cci@ac13000..ac16000</code> 和 <code>isp@ac78000</code> 在 DTB 裡仍是 <code>status = &quot;disabled&quot;</code> → camera CCI bus 不存在，<code>i2c-6..9</code> 是 DP AUX。<strong>這是真正的 blocker，BSP 要開。</strong></li><li>camera blob 在 <code>/usr/lib/camx/lemans/camera</code>，<code>/usr/lib/camera</code> 不存在。</li><li><code>cam-server.service</code> 這版 cmdline 已沒有 <code>systemd.mask=</code>，<code>systemctl is-enabled</code> 是 enabled （第 1 點解掉前沒有東西可 serve）。</li></ol>
+<p>不 SKIP 的話，腳本的 <code>i2ctransfer -y 6</code> 會寫進 <strong>DP AUX 通道</strong>，所以刻意 SKIP 而不是放著讓它 FAIL。</p>
+<h5>2. 風扇：<code>nct7802</code> 沒有開機自動載入</h5>
+<p>沒有任何 <code>modules-load.d</code> 條目載入 <code>nct7802</code>。<code>fan_test.sh</code> 自己 <code>modprobe</code>，所以測項會 PASS， 但 <strong><code>inno-fan.service</code> 沒有</strong> —— 模組沒載時它顯示 <code>active (running)</code> 卻控不到風扇。 注意：跑過 stesting 之後 <code>lsmod</code> 就看得到 <code>nct7802</code>，那是 <code>fan_test.sh</code> 載的， <strong>要驗開機行為請在剛開機、跑測試之前看</strong>。要單獨回報 BSP，跟測項過不過無關。</p>
+<h5>3. can-utils 沒進 image（已在腳本內解決）</h5>
+<p><code>candump</code> / <code>cansend</code> 仍不在 image 裡。<code>can_rx_test.sh</code> 有 <code>candump</code> 就用、 沒有就用 <code>cfg-tool/can_rx_recv.py</code>（python3 SocketCAN）。 <strong>部署時 <code>can_rx_recv.py</code> 一定要一起 push</strong>，否則 CAN 兩項會 FAIL。</p>
+<h5>4. SKIP 的理由有些已過期</h5>
+<p><code>b2b-js02-qli2.json</code> 內下列項目仍是 SKIP，理由寫「QLI 2.0 沒有 PCIe」，但這版 PCIe 已正常： <code>PCIE0_QPS615_ETH0/1</code>、<code>_PCIE1_PCI1001_SWITCH</code>、<code>PCIE1_M2M_NVME</code>、<code>_PCIE0_ASM2806_LAN_SWITCH</code>、 <code>PCIE_M2E</code>、<code>_I2C_QPS615_SWITCH</code>、<code>LAN2..LAN5</code>。 LAN2..5 另外還有：板上只剩 3 顆 I210（<code>enp5s0/6s0/7s0</code>，網卡名也不是 <code>ethN</code>），而且治具沒插線。 這些<strong>尚未打開</strong>，所以 report 的 PASS 數不含它們。</p>
+<h5>5. SKIP ≠ 測過，MANUAL_TEST ≠ PASS</h5>
+<p>MANUAL_TEST（<code>HDMI</code>、<code>TESTBOARD_CN2_GPIO_RUNLIGHT</code>）工具只負責觸發，結果靠人眼。 <strong>v0.5.1（2026-10-22）這兩項已由人眼確認 OK</strong>（HDMI 畫面正常、GPIO 5 顆 LED 依序亮）， 記在 <code>reports/v0.5.1/README.md</code>。之後每次出新 image 要重看，不能沿用這次的結論。</p>
+<p>RS485、MIPI camera、上面第 4 點的項目都是 SKIP。 <strong>「沒看到紅字」不等於「全機驗過」</strong> —— 出貨判定請一併看 SKIP 清單。</p>
+<h5>6. 這些不是缺陷，是跑測前置沒做</h5>
+<p>| 看到 | 多半是 | |---|---| | <code>SD_CARD</code> code 3 | <strong>SD 測試卡沒插</strong>。<code>/dev/mmcblk1</code> 不存在 = 卡座空的（2026-10-22 實際發生過一次，插卡後 PASS） | | <code>UART_DEBUG</code> code 3 | debug UART 的 <strong>TX-RX 杜邦線沒短接</strong>（不在 testboard 排線上，要另外接） | | <code>BKEY_SIM</code> FAIL | SIM 卡沒插／沒插好；也可能是 USB hub 沒起來（先看 USB 四項是不是也一起 FAIL） | | <code>TESTBOARD_CN5_CAN*</code> code 3 | testboard MCU 沒通電，或 CN5 排線沒接 | | <code>USB*</code> code 3 | 先 <code>adb shell ls /sys/bus/usb/devices</code> 看 xhci 編號，見下面第 8 點 |</p>
+<h5>7. 開機沒插 HDMI、事後才插 → weston 不出畫面（未解）</h5>
+<p>開機時沒接螢幕，之後才插 HDMI，只有 console 沒有桌面，要 <code>systemctl restart weston.socket weston.service</code>。 weston 一旦有過 output 之後的拔插是正常的。</p>
+<p><strong>出貨/測試時的處理</strong>：Display 畫面沒起來（只有 console、沒有桌面）時，插好 HDMI 後在 DUT 上執行：</p>
+<p>```bash adb shell &#x27;systemctl restart weston.socket weston.service&#x27; ```</p>
+<p>桌面就會出來。HDMI 項目是 MANUAL_TEST，OP 要在畫面出來之後才能目視判定。 尚未判定是 weston 啟動順序，還是 kernel 沒發 HPD uevent（要用 <code>udevadm monitor --kernel --subsystem-match=drm</code> 在重現時確認）。</p>
+<h5>8. <code>xhci-hcd.N.auto</code> 的 N 不固定（config 風險）</h5>
+<p><code>N</code> 取決於當次開機有幾顆 dwc3 core 成功 probe 與 probe 順序：</p>
+<p>| 實測日期 | <code>a800000.usb</code> | |---|---| | 2026-09-18 | <code>xhci-hcd.1.auto</code> | | 2026-09-29 | <code>xhci-hcd.0.auto</code> | | 2026-10-22（v0.5.1） | <code>xhci-hcd.0.auto</code> |</p>
+<p>目前 <code>b2b-js02-qli2.json</code> 的 USB PATH <strong>釘著 <code>platform-xhci-hcd.0.auto-...</code></strong>。image 再換、 編號再變，USB 各項會整批 code 3。若要不受影響，改成不含 instance 編號的尾段 （<code>-usbv3-0:1.2.2</code> 之類；<code>usb.c</code> 是 <code>strstr()</code> 子字串比對，不會誤中）。</p>
+<h4>已解決（v0.5.1 驗證，留作歷史）</h4>
+<p>| 原問題 | 2026-10-22 狀態 | |---|---| | USB hub 開機後 <code>maxchild=0</code>、<code>dwc3-qcom: failed to register DWC3 Core</code>（原最優先，一次打掉 7 項） | <strong>已修</strong>。<code>dmesg</code> 無 DWC3 failure，三顆 hub <code>maxchild</code> 4/4/6，USB、RS232、BKEY_SIM 全 PASS | | QPS615（TC956x）driver probe 失敗，沒有 eth0/eth1（<code>phy-reset-gpios</code>） | <strong>已修</strong>。<code>enp10s0f0/f1</code> 存在且 UP，<code>LAN0</code>/<code>LAN1</code> PASS（PORT 名改成 <code>enp10s0f0/f1</code>） | | M.2 NVMe controller 沒回應，沒有 <code>/dev/nvme0n1</code> | <strong>已修</strong>。<code>nvme0n1</code> 447.1G 在 <code>lsblk</code> | | E-key <code>0000:09:00.0</code> 沒枚舉 | <strong>已修</strong>。現在插的是 Intel Wireless 3165（舊紀錄是 AX210），lspci 看得到；E-key 是 enumeration-only，換卡也能過 | | QPS615 I2C <code>0x77</code> 不 ACK | <strong>變了</strong>。<code>i2cdetect -y -r 3</code> 顯示 <code>UU</code>（被 <code>pci_pwrctrl_tc9563</code> 佔住，不再是 <code>--</code>）；SKIP 還沒拿掉，要確認 <code>i2c.c</code> 對 <code>UU</code> 的判定再開 |</p>
+    </section>
 
-    <footer>Generated by tools/gen_report.py from stesting.log.json + excc-q911.json + excc-q911.testlist.en.md</footer>
+    <footer>Generated by tools/gen_report.py from excc-q911.fiinal.json + excc-q911.json + excc-q911.testlist.en.md + known_issues.md</footer>
 </div>
 </body>
 </html>
